@@ -1,0 +1,23 @@
+version: '3.8'
+services:
+  app:
+    build: .
+    depends_on:
+      - redis
+      - nginx-target
+    environment:
+      - REDIS_ADDR=redis:6379
+      - WEB_BIND=:8181
+    ports:
+      - "8181:8181"
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis-data:/data
+  nginx-target:
+    image: nginx:stable-alpine
+    ports:
+      - "8081:80"
+
+volumes:
+  redis-data:
